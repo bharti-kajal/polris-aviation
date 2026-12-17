@@ -63,4 +63,3 @@ npm start
 - `src/cli.js` — JSON CLI runner
 - `examples/input.json` — Worked example from the assignment
 - `test/` — Automated tests for duty rules, selector, replanner, validator, Express API, and CLI
-- `DECISIONS.md` — Written answers (authored directly by the candidate without AI)
