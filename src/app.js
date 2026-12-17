@@ -2,15 +2,17 @@
 
 const express = require("express");
 const { checkDbConnection } = require("./db/pool");
+const { createRepository } = require("./db/repository");
+const { createPlansRouter } = require("./routes/plans");
 
 /**
  * Create the Express application instance.
  * Accepts optional dependencies for testability.
  *
- * @param {{ checkDb?: () => Promise<boolean> }} [deps]
+ * @param {{ checkDb?: () => Promise<boolean>, repo?: object }} [deps]
  * @returns {import("express").Express}
  */
-function createApp({ checkDb = checkDbConnection } = {}) {
+function createApp({ checkDb = checkDbConnection, repo = createRepository() } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -26,6 +28,8 @@ function createApp({ checkDb = checkDbConnection } = {}) {
       });
     }
   });
+
+  app.use("/plans", createPlansRouter(repo));
 
   return app;
 }

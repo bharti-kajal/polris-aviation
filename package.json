@@ -5,6 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "plan": "node src/cli.js",
     "test": "node --test"
   },
   "repository": {
